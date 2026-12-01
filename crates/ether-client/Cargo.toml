@@ -1,0 +1,17 @@
+[package]
+name = "ether-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+ether-proto.workspace = true
+hound.workspace = true
+pipewire = "0.10"
+rtrb = "0.4"
+tokio.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

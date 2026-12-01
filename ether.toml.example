@@ -1,0 +1,36 @@
+# Configuración de ejemplo para virtualether server.
+# Copiar a ether.toml y ajustar.
+
+# Token compartido por todas las estaciones. Obligatorio.
+token = "cambiame"
+
+# Dirección donde escucha el servidor.
+bind = "0.0.0.0:4599"
+
+# Tiempos de keepalive y expiración (ms).
+keepalive_ms = 1000
+timeout_ms = 5000
+
+# Detección de transmisión por energía.
+tx_threshold_dbfs = -50.0
+tx_release_ms = 300
+
+[channels."20m"]
+# Piso de ruido añadido al bus. Omitir para silencio digital.
+noise_dbfs = -85.0
+# Retardo fraccional + dither por estación para que las colisiones sean reales.
+decorrelation = true
+# Grabación continua del bus (opcional, ruta en el servidor).
+# record = "20m.wav"
+
+# Ganancia por estación, aplicada antes de mezclar. Las estaciones que no
+# figuren acá usan 0 dB.
+[channels."20m".stations.estacion1]
+gain_db = 0.0
+
+[channels."20m".stations.estacion2]
+gain_db = -6.0
+
+[channels."40m"]
+noise_dbfs = -90.0
+decorrelation = true
